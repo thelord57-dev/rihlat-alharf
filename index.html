@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>رحلة الحرف العربي | مدرسة أبي بن ثابت الابتدائية</title>
+<style>
+:root{--navy:#173d55;--gold:#e8c982;--paper:#fffaf0;--ink:#263746;--teal:#167b72}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#edf4f4,#f8f1df);font-family:Tahoma,Arial,sans-serif;color:var(--ink)}
+header{background:var(--navy);color:white;text-align:center;padding:30px 16px 24px;border-radius:0 0 28px 28px}
+header h1{color:var(--gold);margin:0 0 8px;font-size:clamp(25px,5vw,38px)}header p{margin:6px}
+main{max-width:850px;margin:24px auto;padding:0 14px}.panel{background:white;border:1px solid #e6e1d5;border-radius:20px;padding:22px;margin:16px 0;box-shadow:0 8px 24px #18394b12}
+h2{margin-top:0;color:var(--navy)}label{display:block;font-weight:bold;margin:12px 0 6px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #cbd5d8;border-radius:11px;font:inherit;background:#fff}
+button{border:0;border-radius:12px;padding:13px 18px;font:inherit;font-weight:bold;cursor:pointer;background:var(--teal);color:white}
+button.secondary{background:#e9eff0;color:var(--navy)}button:disabled{opacity:.45;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.station{border:1px solid #e2e8e8;border-radius:15px;padding:16px;background:#fbfdfd}
+.station strong{display:block;color:var(--navy);margin-bottom:6px}.muted{color:#63747b;font-size:.92rem}
+.poem{background:var(--paper);border:1px solid #eadbb8;border-radius:16px;text-align:center;padding:24px 12px;font-size:clamp(20px,4vw,29px);line-height:2;font-family:serif;color:#312a24}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}
+#preview{max-width:100%;max-height:260px;display:none;margin-top:12px;border-radius:12px}
+.notice{background:#fff5d9;border:1px solid #f0dda6;padding:12px;border-radius:12px;font-size:.9rem}
+footer{text-align:center;color:#66777d;padding:25px}
+.hidden{display:none!important}
+</style></head>
+<body>
+<header><h1>رِحْلَةُ الحَرْفِ العَرَبِيِّ</h1><p>احتفاءً باليوم العالمي للغة العربية</p><p>مدرسة أبي بن ثابت الابتدائية</p></header>
+<main>
+<section class="panel" id="welcome">
+<h2>أهلاً بك أيها المبدع!</h2><p class="muted">سجّل بياناتك ثم انطلق في محطات اللغة العربية.</p>
+<div class="grid"><div><label for="student">اسم الطالب</label><input id="student" placeholder="الاسم الثلاثي" autocomplete="name"></div><div><label for="classroom">الفصل</label><input id="classroom" placeholder="مثال: ثالث أ"></div></div>
+<p><button id="start">ابدأ الرحلة</button></p>
+</section>
+<section class="panel hidden" id="journey">
+<h2>محطات الرحلة</h2><div class="grid" id="stations"></div>
+</section>
+<section class="panel hidden" id="calligraphy">
+<div class="row"><h2>محطة تحدي الخط العربي</h2><button class="secondary" id="back">العودة للمحطات</button></div>
+<p class="muted">اقرأ البيت، واختر الخط، ثم انسخه بخط يدك على ورقة واضحة وصوّر عملك.</p>
+<div class="poem">سَئِمْتُ تَكاليفَ الحَياةِ وَمَنْ يَعِشْ<br>ثَمانينَ حَوْلًا لا أَبا لَكَ يَسْأَمِ</div>
+<p class="muted" style="text-align:center">زهير بن أبي سلمى</p>
+<label for="font">اختر نوع الخط</label><select id="font"><option>النسخ</option><option>الرقعة</option><option>الثلث</option></select>
+<label for="work">ارفع صورة كتابتك</label><input id="work" type="file" accept="image/*">
+<img id="preview" alt="معاينة صورة الكتابة">
+<p class="notice">في هذه النسخة الأولية، تُعرض معاينة الصورة على جهاز الطالب فقط. حفظ الصور واستقبالها في لوحة المعلم يتطلب ربط المشروع بقاعدة بيانات وتخزين سحابي خاص بالمدرسة.</p>
+<label for="note">ملاحظة (اختياري)</label><textarea id="note" rows="2" placeholder="اكتب ملاحظة للمعلم"></textarea>
+<p><button id="submit" disabled>إرسال المشاركة (تجريبي)</button></p><p id="status" class="muted" aria-live="polite"></p>
+</section>
+<section class="panel hidden" id="teacher">
+<h2>لوحة المعلم</h2><p class="muted">واجهة مبدئية. ستصبح محمية بتسجيل دخول المعلم بعد إعداد قاعدة البيانات.</p><div class="notice">لا توجد نتائج سحابية في هذه النسخة؛ لم يتم إرسال أي بيانات أو صور.</div>
+</section>
+</main><footer>رحلة الحرف العربي · مدرسة أبي بن ثابت الابتدائية</footer>
+<script>
+const $=id=>document.getElementById(id);
+const stations=[
+['كنز المفردات','مرادفات الكلمات وأضدادها'],['صياد الأخطاء','اكتشف الخطأ الإملائي وصححه'],
+['فرسان النحو','تحديات نحوية مناسبة للمرحلة الابتدائية'],['بلاغة وإبداع','أكمل التعبير والمثل'],['ثقافة لغوية','معلومات عن اللغة العربية'],['تحدي الخط العربي','انسخ بيتاً شعرياً وارفع صورة كتابتك']
+];
+$('start').onclick=()=>{if(!$('student').value.trim()||!$('classroom').value.trim()){alert('يرجى كتابة اسم الطالب والفصل.');return}
+$('welcome').classList.add('hidden');$('journey').classList.remove('hidden');
+$('stations').innerHTML=stations.map((s,i)=>`<div class="station"><strong>${i+1}. ${s[0]}</strong><span class="muted">${s[1]}</span><p><button ${i===5?'':'class="secondary"'} data-station="${i}">${i===5?'ابدأ التحدي':'قريباً'}</button></p></div>`).join('');
+document.querySelector('[data-station="5"]').onclick=()=>{$('journey').classList.add('hidden');$('calligraphy').classList.remove('hidden')}}
+$('back').onclick=()=>{$('calligraphy').classList.add('hidden');$('journey').classList.remove('hidden')};
+$('work').onchange=()=>{const f=$('work').files[0];$('submit').disabled=!f;if(f){$('preview').src=URL.createObjectURL(f);$('preview').style.display='block'}};
+$('submit').onclick=()=>{$('status').textContent='هذه مشاركة تجريبية على هذا الجهاز فقط؛ لم تُرسل إلى المعلم. يلزم تفعيل الربط السحابي قبل الاستخدام مع الطلاب.'};
+</script></body></html>
