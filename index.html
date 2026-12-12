@@ -113,8 +113,16 @@ footer{text-align:center;color:#66777d;padding:25px}
 <input id="work" type="file" accept="image/*">
 <img id="preview" alt="معاينة صورة الكتابة">
 <p class="notice">بعد اختيار صورة كتابتك، اضغط زر الإرسال لفتح صفحة استقبال المشاركات في OneDrive. أكمل رفع الصورة هناك؛ لن تُرفع الصورة تلقائياً بمجرد اختيارها هنا.</p>
+<div class="notice" id="submissionDetails" aria-live="polite" style="margin-top:14px">
+<strong>بيانات المشاركة التي ستُرسل مع الصورة:</strong>
+<p id="submissionStudent" style="margin:6px 0">الطالب: —</p>
+<p id="submissionClass" style="margin:6px 0">الفصل: —</p>
+<p id="submissionFont" style="margin:6px 0">نوع الخط: —</p>
+<p style="margin:6px 0">اسم الملف المقترح: <strong id="suggestedFilename">—</strong></p>
+</div>
 <label for="note">ملاحظة (اختياري)</label>
 <textarea id="note" rows="2" placeholder="اكتب ملاحظة للمعلم"></textarea>
+<p class="muted">حتى يتعرّف المعلم على مشاركتك، أعد تسمية الصورة بالاسم المقترح أعلاه قبل رفعها في OneDrive. بيانات الطالب المعروضة هنا لا تُرسل تلقائياً مع الملف.</p>
 <p><button id="submit" disabled>إرسال الصورة إلى المعلم عبر OneDrive</button></p>
 <p id="status" class="muted" aria-live="polite"></p>
 </section>
@@ -275,6 +283,7 @@ $('stationMessage').textContent=score===5?'ممتاز! إجابات كاملة.'
 $('quizBack').onclick=()=>{renderStations();show('journey');};
 $('toStations').onclick=()=>{renderStations();show('journey');};
 $('calligraphyBack').onclick=()=>show('journey');
+updateSubmissionDetails();
 function updateFontSample(){
 const selected=$('font').value;
 const names={naskh:'النسخ',ruqaa:'الرقعة',thuluth:'الثلث'};
@@ -294,10 +303,22 @@ const f=$('work').files[0];$('submit').disabled=!f;
 if(f){$('preview').src=URL.createObjectURL(f);$('preview').style.display='block';}
 else{$('preview').style.display='none';}
 };
+function updateSubmissionDetails(){
+const fontNames={naskh:'النسخ',ruqaa:'الرقعة',thuluth:'الثلث'};
+const safeName=(studentName||'طالب').replace(/[\\/:*?"<>|]/g,' ').trim();
+const safeClass=(className||'فصل').replace(/[\\/:*?"<>|]/g,' ').trim();
+const fontName=fontNames[$('font').value]||'النسخ';
+$('submissionStudent').textContent='الطالب: '+(studentName||'—');
+$('submissionClass').textContent='الفصل: '+(className||'—');
+$('submissionFont').textContent='نوع الخط: '+fontName;
+$('suggestedFilename').textContent=safeName+' - '+safeClass+' - '+fontName;
+}
+$('font').addEventListener('change',updateSubmissionDetails);
 $('submit').onclick=()=>{
 if(!$('work').files[0])return;
+updateSubmissionDetails();
 window.open("https://estboys-my.sharepoint.com/:f:/g/personal/t9975531_estb_moe_gov_sa/IgALkSBrs6ozToNyeDxckORVAWvADCALC_nJ0toBRypUZz8",'_blank','noopener');
-$('status').textContent='اختر رفع الملفات في صفحة OneDrive، ثم حدّد صورة مشاركتك وأكمل الإرسال. تذكّر أن الرفع يتم في صفحة OneDrive وليس تلقائياً من هذه الصفحة.';
+$('status').textContent='ارفع الصورة في صفحة OneDrive، وسمّ الملف بالاسم المقترح الظاهر هنا حتى يعرف المعلم اسم الطالب وفصله ونوع الخط. لا تُرسل هذه البيانات تلقائياً مع الصورة.';
 };
 function showResults(){
 const completed=scores.filter(x=>x!==null).length;
