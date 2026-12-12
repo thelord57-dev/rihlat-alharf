@@ -143,7 +143,7 @@ footer{text-align:center;color:#66777d;padding:25px}
 <p id="resultStudent"></p>
 <p class="score" id="totalScore"></p>
 <div id="resultDetails"></div>
-<p class="notice">هذه النتيجة معروضة على هذا الجهاز فقط، ولا تُرسل تلقائياً إلى المعلم.</p>
+<p class="notice" id="saveResultStatus" aria-live="polite">سيتم حفظ النتيجة للمعلم عند عرض الحصيلة.</p>
 <div class="row no-print"><button id="printResult">طباعة النتيجة</button><button class="secondary" id="restart">رحلة جديدة</button></div>
 </section>
 </main>
@@ -471,8 +471,8 @@ try {
   document.getElementById("exportResults").onclick=()=>{
     const headers=["الطالب","الفصل","المفردات","الإملاء","النحو","البلاغة","القراءة","الحروف","المجموع","تاريخ الإرسال"];
     const ids=["vocabulary","spelling","grammar","rhetoric","reading","letters"];
-    const rows=teacherRows.map(r=>[r.studentName,r.className,...ids.map(id=>r.scores&&r.scores[id]??""),r.total??"",r.createdAt&&r.createdAt.toDate?r.createdAt.toDate().toISOString():""]);
-    const csv="\\uFEFF"+[headers,...rows].map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\\r\\n");
+    const rows=teacherRows.map(r=>[r.studentName,r.className,...ids.map(id=>(r.scores && r.scores[id] !== null && r.scores[id] !== undefined) ? r.scores[id] : ""),r.total??"",r.createdAt&&r.createdAt.toDate?r.createdAt.toDate().toISOString():""]);
+    const csv="\uFEFF"+[headers,...rows].map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");
     const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8;"}));
     const a=document.createElement("a");a.href=url;a.download="نتائج-رحلة-الحرف-العربي.csv";a.click();URL.revokeObjectURL(url);
   };
