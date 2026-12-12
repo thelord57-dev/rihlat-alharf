@@ -165,13 +165,19 @@ const stations=window.firebaseStations||[];
 const cards=stations.map((station,i)=>{
 const title=station.name||station.id;
 const desc=station.description||'محطة من محطات اللغة العربية';
-const active=station.status==='active';
-return '<div class="station"><div><strong>'+(i+1)+'. '+title+'</strong><span class="muted">'+desc+(active?'':' · قريباً')+'</span></div><p><button class="secondary" disabled>'+(active?'ابدأ المحطة':'قريباً')+'</button></p></div>';
+const isVocabulary=station.id==='vocabulary';
+const available=isVocabulary||station.status==='active';
+const button=isVocabulary
+? '<button data-vocabulary>ابدأ المحطة</button>'
+: '<button class="secondary" disabled>قريباً</button>';
+return '<div class="station"><div><strong>'+(i+1)+'. '+title+'</strong><span class="muted">'+desc+(available?'':' · قريباً')+'</span></div><p>'+button+'</p></div>';
 });
 cards.push('<div class="station"><div><strong>تحدي الخط العربي</strong><span class="muted">انسخ البيت الشعري وارفع صورة كتابتك</span></div><p><button data-calligraphy>افتح التحدي</button></p></div>');
 $('stations').innerHTML=cards.join('');
 const calligraphyButton=document.querySelector('[data-calligraphy]');
 if(calligraphyButton)calligraphyButton.addEventListener('click',()=>show('calligraphy'));
+const vocabularyButton=document.querySelector('[data-vocabulary]');
+if(vocabularyButton)vocabularyButton.addEventListener('click',()=>startQuiz(0));
 }
 $('start').onclick=()=>{
 studentName=$('student').value.trim();className=$('classroom').value.trim();
