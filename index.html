@@ -278,11 +278,16 @@ $('calligraphyBack').onclick=()=>show('journey');
 function updateFontSample(){
 const selected=$('font').value;
 const names={naskh:'النسخ',ruqaa:'الرقعة',thuluth:'الثلث'};
+const families={naskh:'"Amiri", "Noto Naskh Arabic", serif',ruqaa:'"Aref Ruqaa", "Noto Naskh Arabic", serif',thuluth:'"Katibeh", "Aref Ruqaa", serif'};
 const sample=$('fontSampleText');
-sample.className=selected;
+sample.className='';
+sample.style.setProperty('font-family',families[selected],'important');
+sample.style.setProperty('font-weight',selected==='ruqaa'?'700':'400','important');
+sample.style.setProperty('font-size',selected==='thuluth'?'clamp(32px,6vw,46px)':'clamp(25px,5vw,38px)','important');
 $('fontSampleLabel').textContent='نموذج خط '+names[selected];
 }
 $('font').addEventListener('change',updateFontSample);
+$('font').addEventListener('input',updateFontSample);
 updateFontSample();
 $('work').onchange=()=>{
 const f=$('work').files[0];$('submit').disabled=!f;
