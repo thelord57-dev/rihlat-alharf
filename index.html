@@ -67,6 +67,7 @@ footer{text-align:center;color:#66777d;padding:25px}
 <section class="panel hidden" id="journey">
 <h2>محطات الرحلة</h2>
 <p class="muted" id="studentGreeting"></p>
+<p class="muted" id="firebaseStatus" role="status">جارٍ الاتصال بقاعدة بيانات المحطات...</p>
 <div class="grid" id="stations"></div>
 </section>
 
@@ -254,5 +255,38 @@ $('work').value='';$('preview').style.display='none';$('submit').disabled=true;$
 show('welcome');
 };
 </script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBJPI4c1XERnrQfDVCKUH4MKcXn6yRc8j4",
+  authDomain: "rihlat-alharf.firebaseapp.com",
+  projectId: "rihlat-alharf",
+  storageBucket: "rihlat-alharf.firebasestorage.app",
+  messagingSenderId: "211589510379",
+  appId: "1:211589510379:web:be02e5f9d079f08bfcbaae",
+  measurementId: "G-S4LEC5E5SG"
+};
+
+try {
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  const snapshot = await getDocs(collection(db, "stations"));
+  window.firebaseStations = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+  const status = document.getElementById("firebaseStatus");
+  if (status) {
+    status.textContent = window.firebaseStations.length
+      ? "تم الاتصال بقاعدة البيانات بنجاح (" + window.firebaseStations.length + " محطات)."
+      : "تم الاتصال بقاعدة البيانات، لكن مجموعة stations لا تحتوي على مستندات بعد.";
+  }
+} catch (error) {
+  console.error("Firebase connection error:", error);
+  const status = document.getElementById("firebaseStatus");
+  if (status) status.textContent = "تعذر الاتصال بقاعدة البيانات. تأكد من نشر قواعد القراءة الخاصة بالمحطات في Firebase.";
+}
+</script>
+
 </body>
 </html>
