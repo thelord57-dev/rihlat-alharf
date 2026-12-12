@@ -278,13 +278,11 @@ try {
   const stationSnapshots = await Promise.all(
     stationIds.map(async id => ({
       id,
-      snapshot: await getDocs(collection(db, "stations", "stations", "stations", "stations", id))
+      snapshot: await getDocs(collection(db, "stations", "stations", "stations"))
     }))
   );
   window.firebaseStations = stationSnapshots.flatMap(({ id, snapshot }) =>
-    snapshot.docs.length
-      ? [{ id, ...snapshot.docs[0].data() }]
-      : []
+    snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }))
   );
 
   const status = document.getElementById("firebaseStatus");
