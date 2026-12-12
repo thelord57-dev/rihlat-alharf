@@ -51,7 +51,21 @@ button:disabled{opacity:.45;cursor:not-allowed}
 #fontSampleText.ruqaa{font-family:"Aref Ruqaa",serif}
 #fontSampleText.thuluth{font-family:"Katibeh",serif;font-size:clamp(30px,6vw,44px)}
 .score{font-size:1.5rem;color:var(--teal);font-weight:bold}
-footer{text-align:center;color:#66777d;padding:25px}
+footer{text-align:center;color:#66777d;padding:30px 18px 38px}
+.footer-title{font-weight:bold;color:var(--navy);font-size:1rem;margin-bottom:7px}
+.designer-credit{display:inline-block;color:#8a7650;background:#fffaf0;border:1px solid #eadbb8;border-radius:999px;padding:6px 15px;margin:4px 0 15px;font-size:.9rem}
+header{background:linear-gradient(135deg,#12354b 0%,#1d5068 58%,#173d55 100%);box-shadow:0 8px 24px #18394b18}
+header h1{text-shadow:0 2px 12px #0002;letter-spacing:.2px}
+.panel{border-radius:24px;box-shadow:0 10px 28px #18394b0d;transition:box-shadow .2s ease,border-color .2s ease}
+.panel:not(.hidden):hover{box-shadow:0 13px 32px #18394b14;border-color:#d9e3df}
+h2{letter-spacing:.1px}
+button{transition:transform .15s ease,filter .15s ease,box-shadow .15s ease;box-shadow:0 3px 9px #173d5510}
+button:not(:disabled):active{transform:translateY(1px)}
+button:not(:disabled):hover{filter:brightness(1.04)}
+input:focus,select:focus,textarea:focus{outline:3px solid #167b7222;border-color:var(--teal)}
+.station{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.station:hover{transform:translateY(-2px);border-color:#c5d9d5;box-shadow:0 7px 18px #173d550c}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
 @media(max-width:520px){.panel{padding:17px}.row button{width:100%}}
 @media print{header,footer,.no-print{display:none!important}body{background:white}.panel{box-shadow:none;border:1px solid #bbb}}
 </style>
@@ -147,7 +161,7 @@ footer{text-align:center;color:#66777d;padding:25px}
 <div class="row no-print"><button id="printResult">طباعة النتيجة</button><button class="secondary" id="restart">رحلة جديدة</button></div>
 </section>
 </main>
-<footer>رحلة الحرف العربي · مدرسة أبي بن ثابت الابتدائية<br><button class="secondary" id="teacherEntry" type="button">دخول المعلم</button></footer>
+<footer><div class="footer-title">رحلة الحرف العربي <span aria-hidden="true">✦</span> مدرسة أبي بن ثابت الابتدائية</div><div class="designer-credit">الموقع من تصميم رائد النشاط / حمدان محمد الغامدي</div><button class="secondary" id="teacherEntry" type="button">دخول المعلم</button></footer>
 
 <section class="panel hidden" id="teacherLogin">
 <h2>دخول المعلم</h2>
