@@ -274,7 +274,7 @@ try {
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
   // Each station is a subcollection under the stations/stations document.
-  const stationSnapshot = await getDocs(collection(db, "stations", "stations", "stations"));
+  const stationSnapshot = await getDocs(collection(db, "stations", "vocabulary", "stations"));
   window.firebaseStations = stationSnapshot.docs.map(doc => ({
     id: doc.id,
     ...doc.data()
