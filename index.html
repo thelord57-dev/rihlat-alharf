@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#173d55">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Katibeh&display=swap" rel="stylesheet">
 <title>رحلة الحرف العربي | مدرسة أبي بن ثابت الابتدائية</title>
 <style>
 :root{--navy:#173d55;--gold:#e8c982;--paper:#fffaf0;--ink:#263746;--teal:#167b72;--soft:#edf4f4;--red:#b54848;--green:#23734d}
@@ -40,7 +43,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .feedback.good{background:#e7f5eb;color:#155c36}
 .feedback.bad{background:#fff1ef;color:#8c302b}
 .poem{background:var(--paper);border:1px solid #eadbb8;border-radius:16px;text-align:center;padding:24px 12px;font-size:clamp(20px,4vw,29px);line-height:2;font-family:serif;color:#312a24}
-#preview{max-width:100%;max-height:260px;display:none;margin-top:12px;border-radius:12px}
+#preview{max-width:100%;max-height:260px;display:none;margin-top:12px;border-radius:12px}\n.font-sample{background:var(--paper);border:1px solid #eadbb8;border-radius:16px;padding:24px 14px;margin:14px 0;text-align:center;min-height:145px;display:flex;flex-direction:column;justify-content:center;gap:8px}\n.font-sample-label{font: bold .85rem Tahoma,Arial,sans-serif;color:#8a7650}\n#fontSampleText{font-size:clamp(25px,5vw,38px);line-height:2;color:#312a24;white-space:normal}\n#fontSampleText.naskh{font-family:"Amiri",serif}\n#fontSampleText.ruqaa{font-family:"Aref Ruqaa",serif}\n#fontSampleText.thuluth{font-family:"Katibeh",serif;font-size:clamp(30px,6vw,44px)}
 .score{font-size:1.5rem;color:var(--teal);font-weight:bold}
 footer{text-align:center;color:#66777d;padding:25px}
 @media(max-width:520px){.panel{padding:17px}.row button{width:100%}}
@@ -96,10 +99,10 @@ footer{text-align:center;color:#66777d;padding:25px}
 <section class="panel hidden" id="calligraphy">
 <div class="row"><h2>محطة تحدي الخط العربي</h2><button class="secondary" id="calligraphyBack">العودة للمحطات</button></div>
 <p class="muted">اقرأ البيت، واختر الخط، ثم انسخه بخط يدك على ورقة واضحة وصوّر عملك.</p>
-<div class="poem">سَئِمْتُ تَكاليفَ الحَياةِ وَمَنْ يَعِشْ<br>ثَمانينَ حَوْلًا لا أَبا لَكَ يَسْأَمِ</div>
+<div class="font-sample" aria-live="polite"><div class="font-sample-label" id="fontSampleLabel">نموذج خط النسخ</div><div id="fontSampleText" class="naskh">سَئِمْتُ تَكاليفَ الحَياةِ وَمَنْ يَعِشْ<br>ثَمانينَ حَوْلًا لا أَبا لَكَ يَسْأَمِ</div></div>
 <p class="muted" style="text-align:center">زهير بن أبي سلمى</p>
 <label for="font">اختر نوع الخط</label>
-<select id="font"><option>النسخ</option><option>الرقعة</option><option>الثلث</option></select>
+<select id="font"><option value="naskh">النسخ</option><option value="ruqaa">الرقعة</option><option value="thuluth">الثلث</option></select>
 <label for="work">ارفع صورة كتابتك</label>
 <input id="work" type="file" accept="image/*">
 <img id="preview" alt="معاينة صورة الكتابة">
@@ -266,6 +269,15 @@ $('stationMessage').textContent=score===5?'ممتاز! إجابات كاملة.'
 $('quizBack').onclick=()=>{renderStations();show('journey');};
 $('toStations').onclick=()=>{renderStations();show('journey');};
 $('calligraphyBack').onclick=()=>show('journey');
+function updateFontSample(){
+const selected=$('font').value;
+const names={naskh:'النسخ',ruqaa:'الرقعة',thuluth:'الثلث'};
+const sample=$('fontSampleText');
+sample.className=selected;
+$('fontSampleLabel').textContent='نموذج خط '+names[selected];
+}
+$('font').addEventListener('change',updateFontSample);
+updateFontSample();
 $('work').onchange=()=>{
 const f=$('work').files[0];$('submit').disabled=!f;
 if(f){$('preview').src=URL.createObjectURL(f);$('preview').style.display='block';}
