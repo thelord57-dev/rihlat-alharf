@@ -4,6 +4,12 @@ service cloud.firestore {
     match /stations/{stationId} {
       allow read: if true;
       allow write: if false;
+
+      // Allow reading station documents inside the station subcollections.
+      match /{subcollection}/{documentId} {
+        allow read: if true;
+        allow write: if false;
+      }
     }
   }
 }
