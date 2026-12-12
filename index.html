@@ -161,17 +161,17 @@ const scores=[null,null,null,null,null];
 function show(id){['welcome','journey','quiz','calligraphy','results'].forEach(x=>$(x).classList.add('hidden'));$(id).classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});}
 function renderStations(){
 $('studentGreeting').textContent='رحلتك يا '+studentName+' من فصل '+className+' بدأت. اختر إحدى المحطات:';
-$('stations').innerHTML=stationNames.map((name,i)=>{
-const desc=i<5?quizzes[i].desc:'انسخ البيت الشعري وارفع صورة كتابتك';
-const state=i<5&&scores[i]!==null?' · الدرجة '+scores[i]+'/5':'';
-const button=i===5?'افتح التحدي':(scores[i]===null?'ابدأ المسابقة':'أعد المسابقة');
-return '<div class="station"><div><strong>'+(i+1)+'. '+name+'</strong><span class="muted">'+desc+state+'</span></div><p><button class="'+(i===5?'':'secondary')+'" data-station="'+i+'">'+button+'</button></p></div>';
-}).join('');
-document.querySelectorAll('[data-station]').forEach(btn=>btn.addEventListener('click',()=>{
-const i=Number(btn.dataset.station);
-if(i===5){show('calligraphy');return;}
-startQuiz(i);
-}));
+const stations=window.firebaseStations||[];
+const cards=stations.map((station,i)=>{
+const title=station.name||station.id;
+const desc=station.description||'محطة من محطات اللغة العربية';
+const active=station.status==='active';
+return '<div class="station"><div><strong>'+(i+1)+'. '+title+'</strong><span class="muted">'+desc+(active?'':' · قريباً')+'</span></div><p><button class="secondary" disabled>'+(active?'ابدأ المحطة':'قريباً')+'</button></p></div>';
+});
+cards.push('<div class="station"><div><strong>تحدي الخط العربي</strong><span class="muted">انسخ البيت الشعري وارفع صورة كتابتك</span></div><p><button data-calligraphy>افتح التحدي</button></p></div>');
+$('stations').innerHTML=cards.join('');
+const calligraphyButton=document.querySelector('[data-calligraphy]');
+if(calligraphyButton)calligraphyButton.addEventListener('click',()=>show('calligraphy'));
 }
 $('start').onclick=()=>{
 studentName=$('student').value.trim();className=$('classroom').value.trim();
@@ -273,16 +273,23 @@ const firebaseConfig = {
 try {
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
-  // The current Firestore layout stores the six station documents in
-  // stations / stations (document) / stations (subcollection).
-  const nestedSnapshot = await getDocs(collection(db, "stations", "stations", "stations"));
-  window.firebaseStations = nestedSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+  // Each station is a subcollection under the stations/stations document.
+  const stationIds = ["grammar", "letters", "reading", "rhetoric", "spelling", "vocabulary"];
+  const stationSnapshots = await Promise.all(
+    stationIds.map(async id => ({
+      id,
+      snapshot: await getDocs(collection(db, "stations", "stations", id))
+    }))
+  );
+  window.firebaseStations = stationSnapshots.flatMap(({ id, snapshot }) =>
+    snapshot.docs.length
+      ? [{ id, ...snapshot.docs[0].data() }]
+      : []
+  );
 
   const status = document.getElementById("firebaseStatus");
   if (status) {
-    status.textContent = window.firebaseStations.length
-      ? "تم الاتصال بقاعدة البيانات بنجاح (" + window.firebaseStations.length + " محطات)."
-      : "تم الاتصال بقاعدة البيانات، لكن لم نعثر على محطات داخل المسار المتداخل stations/stations/stations.";
+    status.textContent = "تم الاتصال بقاعدة البيانات بنجاح (" + window.firebaseStations.length + " من 6 محطات).";
   }
 } catch (error) {
   console.error("Firebase connection error:", error);
