@@ -1,15 +1,10 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /stations/{stationId} {
+    // Public read-only access to station data at any nesting depth.
+    match /stations/{document=**} {
       allow read: if true;
       allow write: if false;
-
-      // Allow reading station documents inside the station subcollections.
-      match /{subcollection}/{documentId} {
-        allow read: if true;
-        allow write: if false;
-      }
     }
   }
 }
