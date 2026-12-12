@@ -112,10 +112,10 @@ footer{text-align:center;color:#66777d;padding:25px}
 <label for="work">ارفع صورة كتابتك</label>
 <input id="work" type="file" accept="image/*">
 <img id="preview" alt="معاينة صورة الكتابة">
-<p class="notice">هذه النسخة تعرض معاينة الصورة على جهاز الطالب فقط. حفظ الصور واستقبالها في لوحة المعلم يتطلب ربط المشروع بقاعدة بيانات وتخزين سحابي خاص بالمدرسة.</p>
+<p class="notice">بعد اختيار صورة كتابتك، اضغط زر الإرسال لفتح صفحة استقبال المشاركات في OneDrive. أكمل رفع الصورة هناك؛ لن تُرفع الصورة تلقائياً بمجرد اختيارها هنا.</p>
 <label for="note">ملاحظة (اختياري)</label>
 <textarea id="note" rows="2" placeholder="اكتب ملاحظة للمعلم"></textarea>
-<p><button id="submit" disabled>تسجيل المشاركة على هذا الجهاز</button></p>
+<p><button id="submit" disabled>إرسال الصورة إلى المعلم عبر OneDrive</button></p>
 <p id="status" class="muted" aria-live="polite"></p>
 </section>
 
@@ -296,7 +296,8 @@ else{$('preview').style.display='none';}
 };
 $('submit').onclick=()=>{
 if(!$('work').files[0])return;
-$('status').textContent='تم اختيار الصورة لهذه المشاركة على هذا الجهاز. لم تُرسل الصورة إلى المعلم.';
+window.open("https://estboys-my.sharepoint.com/:f:/g/personal/t9975531_estb_moe_gov_sa/IgALkSBrs6ozToNyeDxckORVAWvADCALC_nJ0toBRypUZz8",'_blank','noopener');
+$('status').textContent='اختر رفع الملفات في صفحة OneDrive، ثم حدّد صورة مشاركتك وأكمل الإرسال. تذكّر أن الرفع يتم في صفحة OneDrive وليس تلقائياً من هذه الصفحة.';
 };
 function showResults(){
 const completed=scores.filter(x=>x!==null).length;
