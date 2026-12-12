@@ -273,13 +273,16 @@ const firebaseConfig = {
 try {
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
-  const snapshot = await getDocs(collection(db, "stations"));
-  window.firebaseStations = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+  // The current Firestore layout stores the six station documents in
+  // stations / stations (document) / stations (subcollection).
+  const nestedSnapshot = await getDocs(collection(db, "stations", "stations", "stations"));
+  window.firebaseStations = nestedSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+
   const status = document.getElementById("firebaseStatus");
   if (status) {
     status.textContent = window.firebaseStations.length
       ? "تم الاتصال بقاعدة البيانات بنجاح (" + window.firebaseStations.length + " محطات)."
-      : "تم الاتصال بقاعدة البيانات، لكن مجموعة stations لا تحتوي على مستندات بعد.";
+      : "تم الاتصال بقاعدة البيانات، لكن لم نعثر على محطات داخل المسار المتداخل stations/stations/stations.";
   }
 } catch (error) {
   console.error("Firebase connection error:", error);
