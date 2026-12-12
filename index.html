@@ -274,16 +274,11 @@ try {
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
   // Each station is a subcollection under the stations/stations document.
-  const stationIds = ["grammar", "letters", "reading", "rhetoric", "spelling", "vocabulary"];
-  const stationSnapshots = await Promise.all(
-    stationIds.map(async id => ({
-      id,
-      snapshot: await getDocs(collection(db, "stations", "stations", "stations"))
-    }))
-  );
-  window.firebaseStations = stationSnapshots.flatMap(({ id, snapshot }) =>
-    snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }))
-  );
+  const stationSnapshot = await getDocs(collection(db, "stations", "stations", "stations"));
+  window.firebaseStations = stationSnapshot.docs.map(doc => ({
+    id: doc.id,
+    ...doc.data()
+  }));
 
   const status = document.getElementById("firebaseStatus");
   if (status) {
