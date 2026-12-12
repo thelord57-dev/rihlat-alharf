@@ -147,7 +147,27 @@ footer{text-align:center;color:#66777d;padding:25px}
 <div class="row no-print"><button id="printResult">طباعة النتيجة</button><button class="secondary" id="restart">رحلة جديدة</button></div>
 </section>
 </main>
-<footer>رحلة الحرف العربي · مدرسة أبي بن ثابت الابتدائية</footer>
+<footer>رحلة الحرف العربي · مدرسة أبي بن ثابت الابتدائية<br><button class="secondary" id="teacherEntry" type="button">دخول المعلم</button></footer>
+
+<section class="panel hidden" id="teacherLogin">
+<h2>دخول المعلم</h2>
+<p class="muted">هذه الصفحة مخصصة للمعلم فقط.</p>
+<label for="teacherEmail">البريد الإلكتروني</label><input id="teacherEmail" type="email" autocomplete="username" value="Thelord57@gmail.com">
+<label for="teacherPassword">كلمة المرور</label><input id="teacherPassword" type="password" autocomplete="current-password">
+<p><button id="teacherLoginButton" type="button">تسجيل الدخول</button> <button class="secondary" id="teacherLoginBack" type="button">العودة للموقع</button></p>
+<p id="teacherLoginStatus" class="muted" role="status"></p>
+</section>
+
+<section class="panel hidden" id="teacherDashboard">
+<div class="row"><h2>لوحة تحكم المعلم</h2><button class="secondary" id="teacherLogout" type="button">تسجيل الخروج</button></div>
+<p id="teacherSummary" class="muted">جارٍ تحميل النتائج...</p>
+<div class="row"><input id="teacherSearch" placeholder="ابحث باسم الطالب أو الفصل"><button id="exportResults" type="button">تصدير CSV لبرنامج Excel</button></div>
+<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;margin-top:14px;text-align:right">
+<thead><tr><th>الطالب</th><th>الفصل</th><th>المفردات</th><th>الإملاء</th><th>النحو</th><th>البلاغة</th><th>القراءة</th><th>الحروف</th><th>المجموع</th><th>تاريخ الإرسال</th></tr></thead>
+<tbody id="teacherResultsBody"></tbody>
+</table></div>
+<p id="teacherDashboardStatus" class="muted" role="status"></p>
+</section>
 
 <script>
 const $=id=>document.getElementById(id);
@@ -219,9 +239,9 @@ const quizzes=[
 {q:'ما الحرف الأخير في كلمة «كتاب»؟',a:['ك','ت','ا','ب'],c:3,e:'كلمة كتاب تنتهي بحرف الباء.'},
 {q:'أي مجموعة حروف مرتبة ترتيباً صحيحاً؟',a:['أ، ب، ت، ث','ب، أ، ت، ث','ت، ب، أ، ث','ث، ت، ب، أ'],c:0,e:'الترتيب الصحيح: أ، ب، ت، ث.'}]}
 ];
-let studentName='',className='',currentQuiz=0,questionIndex=0,score=0,answersLocked=false,selectedQuestions=[];
+let studentName='',className='',currentQuiz=0,questionIndex=0,score=0,answersLocked=false,selectedQuestions=[],resultSaved=false;
 const scores=Array(quizzes.length).fill(null);
-function show(id){['welcome','journey','quiz','calligraphy','results'].forEach(x=>$(x).classList.add('hidden'));$(id).classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});}
+function show(id){['welcome','journey','quiz','calligraphy','results','teacherLogin','teacherDashboard'].forEach(x=>$(x).classList.add('hidden'));$(id).classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});}
 function renderStations(){
 $('studentGreeting').textContent='رحلتك يا '+studentName+' من فصل '+className+' بدأت. اختر إحدى المحطات:';
 const stations=window.firebaseStations||[];
@@ -331,13 +351,29 @@ updateSubmissionDetails();
 window.open("https://estboys-my.sharepoint.com/:f:/g/personal/t9975531_estb_moe_gov_sa/IgALkSBrs6ozToNyeDxckORVAWvADCALC_nJ0toBRypUZz8",'_blank','noopener');
 $('status').textContent='ارفع الصورة في صفحة OneDrive، وسمّ الملف بالاسم المقترح الظاهر هنا حتى يعرف المعلم اسم الطالب وفصله ونوع الخط. لا تُرسل هذه البيانات تلقائياً مع الصورة.';
 };
-function showResults(){
+async function showResults(){
 const completed=scores.filter(x=>x!==null).length;
 const total=scores.reduce((a,b)=>a+(b===null?0:b),0);
 $('resultStudent').textContent='الطالب: '+studentName+' — الفصل: '+className;
 $('totalScore').textContent='مجموع النقاط: '+total+' من '+(quizzes.length*5);
 $('resultDetails').innerHTML='<ul>'+quizzes.map((q,i)=>'<li>'+q.title+': '+(scores[i]===null?'لم تُنجز':scores[i]+' من 5')+'</li>').join('')+'</ul><p>المحطات المنجزة: '+completed+' من '+quizzes.length+'</p>';
 show('results');
+const saveStatus=$('saveResultStatus');
+if(!resultSaved && window.saveStudentResult){
+  saveStatus.textContent='جارٍ حفظ نتيجتك للمعلم...';
+  try{
+    await window.saveStudentResult({studentName,className,scores:Object.fromEntries(quizzes.map((q,i)=>[q.id,scores[i]])),total,completed});
+    resultSaved=true;
+    saveStatus.textContent='تم حفظ نتيجتك بنجاح. يستطيع المعلم الاطلاع عليها من لوحة التحكم.';
+  }catch(error){
+    console.error(error);
+    saveStatus.textContent='تعذر حفظ النتيجة حالياً. أعد المحاولة لاحقاً أو أخبر المعلم.';
+  }
+}else if(!window.saveStudentResult){
+  saveStatus.textContent='قاعدة البيانات غير جاهزة لحفظ النتيجة. حاول تحديث الصفحة.';
+}else{
+  saveStatus.textContent='سبق حفظ هذه النتيجة.';
+}
 }
 const resultsButton=document.createElement('button');
 resultsButton.textContent='عرض حصيلة الرحلة';
@@ -346,7 +382,7 @@ resultsButton.onclick=showResults;
 $('journey').appendChild(resultsButton);
 $('printResult').onclick=()=>window.print();
 $('restart').onclick=()=>{
-studentName='';className='';scores.fill(null);
+studentName='';className='';scores.fill(null);resultSaved=false;
 $('student').value='';$('classroom').value='';
 $('work').value='';$('preview').style.display='none';$('submit').disabled=true;$('status').textContent='';
 show('welcome');
@@ -355,7 +391,8 @@ show('welcome');
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
-import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+import { getFirestore, collection, getDocs, addDoc, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyBJPI4c1XERnrQfDVCKUH4MKcXn6yRc8j4",
@@ -370,6 +407,76 @@ const firebaseConfig = {
 try {
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
+  const auth = getAuth(app);
+  const teacherEmail = "thelord57@gmail.com";
+  let teacherRows = [];
+  window.saveStudentResult = async (result) => {
+    if (!result.studentName || !result.className) throw new Error("بيانات الطالب ناقصة");
+    return await addDoc(collection(db,"studentResults"), {
+      studentName: result.studentName.slice(0,100),
+      className: result.className.slice(0,40),
+      scores: result.scores,
+      total: result.total,
+      completed: result.completed,
+      createdAt: serverTimestamp()
+    });
+  };
+  const entry = document.getElementById("teacherEntry");
+  if(entry) entry.onclick=()=>{document.getElementById("teacherPassword").value="";document.getElementById("teacherLoginStatus").textContent="";document.querySelectorAll("main > section").forEach(x=>x.classList.add("hidden"));document.getElementById("teacherLogin").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});};
+  document.getElementById("teacherLoginBack").onclick=()=>{document.getElementById("teacherLogin").classList.add("hidden");document.getElementById("welcome").classList.remove("hidden");};
+  document.getElementById("teacherLoginButton").onclick=async()=>{
+    const email=document.getElementById("teacherEmail").value.trim().toLowerCase();
+    const password=document.getElementById("teacherPassword").value;
+    const status=document.getElementById("teacherLoginStatus");
+    if(email!==teacherEmail){status.textContent="هذا البريد غير مخوّل لدخول لوحة المعلم.";return;}
+    status.textContent="جارٍ التحقق...";
+    try{
+      await signInWithEmailAndPassword(auth,email,password);
+      document.getElementById("teacherPassword").value="";
+    }catch(error){status.textContent="تعذر تسجيل الدخول. تحقق من البريد وكلمة المرور.";}
+  };
+  onAuthStateChanged(auth,async(user)=>{
+    if(user && user.email && user.email.toLowerCase()===teacherEmail){
+      document.getElementById("teacherLogin").classList.add("hidden");
+      document.querySelectorAll("main > section").forEach(x=>x.classList.add("hidden"));
+      document.getElementById("teacherDashboard").classList.remove("hidden");
+      await loadTeacherResults();
+    }
+  });
+  async function loadTeacherResults(){
+    const status=document.getElementById("teacherDashboardStatus");
+    status.textContent="جارٍ تحميل النتائج...";
+    try{
+      const snap=await getDocs(query(collection(db,"studentResults"),orderBy("createdAt","desc")));
+      teacherRows=snap.docs.map(d=>({id:d.id,...d.data()}));
+      renderTeacherRows();
+      status.textContent="";
+    }catch(error){status.textContent="تعذر تحميل النتائج. تأكد من نشر قواعد Firestore الجديدة.";}
+  }
+  function renderTeacherRows(){
+    const term=document.getElementById("teacherSearch").value.trim().toLowerCase();
+    const body=document.getElementById("teacherResultsBody");
+    const filtered=teacherRows.filter(r=>(r.studentName||"").toLowerCase().includes(term)||(r.className||"").toLowerCase().includes(term));
+    document.getElementById("teacherSummary").textContent="عدد المشاركات: "+teacherRows.length+" · الطلاب بعد التصفية: "+filtered.length;
+    body.replaceChildren();
+    const ids=["vocabulary","spelling","grammar","rhetoric","reading","letters"];
+    filtered.forEach(r=>{
+      const tr=document.createElement("tr");
+      const vals=[r.studentName||"",r.className||"",...ids.map(id=>r.scores&&r.scores[id]!==null&&r.scores[id]!==undefined?String(r.scores[id])+"/5":"—"),String(r.total??0)+"/30",r.createdAt&&r.createdAt.toDate?r.createdAt.toDate().toLocaleString("ar-SA"):"—"];
+      vals.forEach(v=>{const td=document.createElement("td");td.textContent=v;td.style.padding="8px";td.style.borderBottom="1px solid #ddd";tr.appendChild(td);});
+      body.appendChild(tr);
+    });
+  }
+  document.getElementById("teacherSearch").addEventListener("input",renderTeacherRows);
+  document.getElementById("exportResults").onclick=()=>{
+    const headers=["الطالب","الفصل","المفردات","الإملاء","النحو","البلاغة","القراءة","الحروف","المجموع","تاريخ الإرسال"];
+    const ids=["vocabulary","spelling","grammar","rhetoric","reading","letters"];
+    const rows=teacherRows.map(r=>[r.studentName,r.className,...ids.map(id=>r.scores&&r.scores[id]??""),r.total??"",r.createdAt&&r.createdAt.toDate?r.createdAt.toDate().toISOString():""]);
+    const csv="\\uFEFF"+[headers,...rows].map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\\r\\n");
+    const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8;"}));
+    const a=document.createElement("a");a.href=url;a.download="نتائج-رحلة-الحرف-العربي.csv";a.click();URL.revokeObjectURL(url);
+  };
+  document.getElementById("teacherLogout").onclick=async()=>{await signOut(auth);document.getElementById("teacherDashboard").classList.add("hidden");document.getElementById("welcome").classList.remove("hidden");};
   // Each station is a subcollection under the stations/stations document.
   const stationSnapshot = await getDocs(collection(db, "stations", "vocabulary", "stations"));
   window.firebaseStations = stationSnapshot.docs.map(doc => ({
