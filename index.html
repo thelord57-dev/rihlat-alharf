@@ -1,66 +1,258 @@
-<!-- ChatGPT Codex write-permission test: 2026-12-12 -->
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173d55">
 <title>رحلة الحرف العربي | مدرسة أبي بن ثابت الابتدائية</title>
 <style>
-:root{--navy:#173d55;--gold:#e8c982;--paper:#fffaf0;--ink:#263746;--teal:#167b72}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#edf4f4,#f8f1df);font-family:Tahoma,Arial,sans-serif;color:var(--ink)}
+:root{--navy:#173d55;--gold:#e8c982;--paper:#fffaf0;--ink:#263746;--teal:#167b72;--soft:#edf4f4;--red:#b54848;--green:#23734d}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(145deg,#edf4f4,#f8f1df);font-family:Tahoma,Arial,sans-serif;color:var(--ink);line-height:1.7}
 header{background:var(--navy);color:white;text-align:center;padding:30px 16px 24px;border-radius:0 0 28px 28px}
-header h1{color:var(--gold);margin:0 0 8px;font-size:clamp(25px,5vw,38px)}header p{margin:6px}
-main{max-width:850px;margin:24px auto;padding:0 14px}.panel{background:white;border:1px solid #e6e1d5;border-radius:20px;padding:22px;margin:16px 0;box-shadow:0 8px 24px #18394b12}
-h2{margin-top:0;color:var(--navy)}label{display:block;font-weight:bold;margin:12px 0 6px}
+header h1{color:var(--gold);margin:0 0 8px;font-size:clamp(25px,5vw,38px)}
+header p{margin:6px}
+main{max-width:900px;margin:24px auto;padding:0 14px}
+.panel{background:white;border:1px solid #e6e1d5;border-radius:20px;padding:22px;margin:16px 0;box-shadow:0 8px 24px #18394b12}
+h2{margin-top:0;color:var(--navy)}
+label{display:block;font-weight:bold;margin:12px 0 6px}
 input,select,textarea{width:100%;padding:13px;border:1px solid #cbd5d8;border-radius:11px;font:inherit;background:#fff}
-button{border:0;border-radius:12px;padding:13px 18px;font:inherit;font-weight:bold;cursor:pointer;background:var(--teal);color:white}
-button.secondary{background:#e9eff0;color:var(--navy)}button:disabled{opacity:.45;cursor:not-allowed}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.station{border:1px solid #e2e8e8;border-radius:15px;padding:16px;background:#fbfdfd}
-.station strong{display:block;color:var(--navy);margin-bottom:6px}.muted{color:#63747b;font-size:.92rem}
-.poem{background:var(--paper);border:1px solid #eadbb8;border-radius:16px;text-align:center;padding:24px 12px;font-size:clamp(20px,4vw,29px);line-height:2;font-family:serif;color:#312a24}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}
-#preview{max-width:100%;max-height:260px;display:none;margin-top:12px;border-radius:12px}
-.notice{background:#fff5d9;border:1px solid #f0dda6;padding:12px;border-radius:12px;font-size:.9rem}
-footer{text-align:center;color:#66777d;padding:25px}
+button{border:0;border-radius:12px;padding:12px 18px;font:inherit;font-weight:bold;cursor:pointer;background:var(--teal);color:white}
+button.secondary{background:#e9eff0;color:var(--navy)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.station{border:1px solid #e2e8e8;border-radius:15px;padding:16px;background:#fbfdfd;display:flex;flex-direction:column;justify-content:space-between}
+.station strong{display:block;color:var(--navy);margin-bottom:6px}
+.muted{color:#63747b;font-size:.92rem}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1}
 .hidden{display:none!important}
-</style></head>
+.notice{background:#fff5d9;border:1px solid #f0dda6;padding:12px;border-radius:12px;font-size:.9rem}
+.progress{height:10px;background:#e7eeee;border-radius:20px;overflow:hidden;margin:12px 0 18px}
+.progress span{display:block;height:100%;background:var(--teal);width:0;transition:width .2s}
+.question{font-size:1.18rem;font-weight:bold;color:var(--navy);margin:14px 0}
+.answers{display:grid;gap:10px}
+.answer{background:#f4f7f7;color:var(--ink);border:2px solid transparent;text-align:right}
+.answer:hover{border-color:#8bbab4}
+.answer.correct{background:#e4f4e9;border-color:#70b88a;color:#155c36}
+.answer.wrong{background:#fff0ef;border-color:#d98b85;color:#8c302b}
+.feedback{padding:12px;border-radius:12px;margin:14px 0}
+.feedback.good{background:#e7f5eb;color:#155c36}
+.feedback.bad{background:#fff1ef;color:#8c302b}
+.poem{background:var(--paper);border:1px solid #eadbb8;border-radius:16px;text-align:center;padding:24px 12px;font-size:clamp(20px,4vw,29px);line-height:2;font-family:serif;color:#312a24}
+#preview{max-width:100%;max-height:260px;display:none;margin-top:12px;border-radius:12px}
+.score{font-size:1.5rem;color:var(--teal);font-weight:bold}
+footer{text-align:center;color:#66777d;padding:25px}
+@media(max-width:520px){.panel{padding:17px}.row button{width:100%}}
+@media print{header,footer,.no-print{display:none!important}body{background:white}.panel{box-shadow:none;border:1px solid #bbb}}
+</style>
+</head>
 <body>
-<header><h1>رِحْلَةُ الحَرْفِ العَرَبِيِّ</h1><p>احتفاءً باليوم العالمي للغة العربية</p><p>مدرسة أبي بن ثابت الابتدائية</p></header>
+<header>
+<h1>رِحْلَةُ الحَرْفِ العَرَبِيِّ</h1>
+<p>احتفاءً باليوم العالمي للغة العربية</p>
+<p>مدرسة أبي بن ثابت الابتدائية</p>
+</header>
 <main>
 <section class="panel" id="welcome">
-<h2>أهلاً بك أيها المبدع!</h2><p class="muted">سجّل بياناتك ثم انطلق في محطات اللغة العربية.</p>
-<div class="grid"><div><label for="student">اسم الطالب</label><input id="student" placeholder="الاسم الثلاثي" autocomplete="name"></div><div><label for="classroom">الفصل</label><input id="classroom" placeholder="مثال: ثالث أ"></div></div>
+<h2>أهلاً بك أيها المبدع!</h2>
+<p class="muted">سجّل بياناتك ثم انطلق في محطات اللغة العربية. أجب عن الأسئلة واجمع النقاط!</p>
+<div class="grid">
+<div><label for="student">اسم الطالب</label><input id="student" placeholder="الاسم الثلاثي" autocomplete="name"></div>
+<div><label for="classroom">الفصل</label><input id="classroom" placeholder="مثال: ثالث أ"></div>
+</div>
 <p><button id="start">ابدأ الرحلة</button></p>
 </section>
+
 <section class="panel hidden" id="journey">
-<h2>محطات الرحلة</h2><div class="grid" id="stations"></div>
+<h2>محطات الرحلة</h2>
+<p class="muted" id="studentGreeting"></p>
+<div class="grid" id="stations"></div>
 </section>
+
+<section class="panel hidden" id="quiz">
+<div class="row">
+<h2 id="quizTitle">المسابقة</h2>
+<button class="secondary no-print" id="quizBack">العودة للمحطات</button>
+</div>
+<p class="muted" id="quizDescription"></p>
+<div class="row"><span id="questionCount" class="muted"></span><span id="liveScore" class="muted"></span></div>
+<div class="progress"><span id="progressBar"></span></div>
+<div id="questionArea">
+<div class="question" id="questionText"></div>
+<div class="answers" id="answers"></div>
+<div id="feedback" aria-live="polite"></div>
+<p><button id="nextQuestion" class="hidden">السؤال التالي</button></p>
+</div>
+<div id="quizComplete" class="hidden">
+<h3>أحسنت! أنهيت المحطة.</h3>
+<p class="score" id="stationScore"></p>
+<p id="stationMessage"></p>
+<button id="toStations">العودة إلى المحطات</button>
+</div>
+</section>
+
 <section class="panel hidden" id="calligraphy">
-<div class="row"><h2>محطة تحدي الخط العربي</h2><button class="secondary" id="back">العودة للمحطات</button></div>
+<div class="row"><h2>محطة تحدي الخط العربي</h2><button class="secondary" id="calligraphyBack">العودة للمحطات</button></div>
 <p class="muted">اقرأ البيت، واختر الخط، ثم انسخه بخط يدك على ورقة واضحة وصوّر عملك.</p>
 <div class="poem">سَئِمْتُ تَكاليفَ الحَياةِ وَمَنْ يَعِشْ<br>ثَمانينَ حَوْلًا لا أَبا لَكَ يَسْأَمِ</div>
 <p class="muted" style="text-align:center">زهير بن أبي سلمى</p>
-<label for="font">اختر نوع الخط</label><select id="font"><option>النسخ</option><option>الرقعة</option><option>الثلث</option></select>
-<label for="work">ارفع صورة كتابتك</label><input id="work" type="file" accept="image/*">
+<label for="font">اختر نوع الخط</label>
+<select id="font"><option>النسخ</option><option>الرقعة</option><option>الثلث</option></select>
+<label for="work">ارفع صورة كتابتك</label>
+<input id="work" type="file" accept="image/*">
 <img id="preview" alt="معاينة صورة الكتابة">
-<p class="notice">في هذه النسخة الأولية، تُعرض معاينة الصورة على جهاز الطالب فقط. حفظ الصور واستقبالها في لوحة المعلم يتطلب ربط المشروع بقاعدة بيانات وتخزين سحابي خاص بالمدرسة.</p>
-<label for="note">ملاحظة (اختياري)</label><textarea id="note" rows="2" placeholder="اكتب ملاحظة للمعلم"></textarea>
-<p><button id="submit" disabled>إرسال المشاركة (تجريبي)</button></p><p id="status" class="muted" aria-live="polite"></p>
+<p class="notice">هذه النسخة تعرض معاينة الصورة على جهاز الطالب فقط. حفظ الصور واستقبالها في لوحة المعلم يتطلب ربط المشروع بقاعدة بيانات وتخزين سحابي خاص بالمدرسة.</p>
+<label for="note">ملاحظة (اختياري)</label>
+<textarea id="note" rows="2" placeholder="اكتب ملاحظة للمعلم"></textarea>
+<p><button id="submit" disabled>تسجيل المشاركة على هذا الجهاز</button></p>
+<p id="status" class="muted" aria-live="polite"></p>
 </section>
-<section class="panel hidden" id="teacher">
-<h2>لوحة المعلم</h2><p class="muted">واجهة مبدئية. ستصبح محمية بتسجيل دخول المعلم بعد إعداد قاعدة البيانات.</p><div class="notice">لا توجد نتائج سحابية في هذه النسخة؛ لم يتم إرسال أي بيانات أو صور.</div>
+
+<section class="panel hidden" id="results">
+<h2>حصيلة رحلتك</h2>
+<p id="resultStudent"></p>
+<p class="score" id="totalScore"></p>
+<div id="resultDetails"></div>
+<p class="notice">هذه النتيجة معروضة على هذا الجهاز فقط، ولا تُرسل تلقائياً إلى المعلم.</p>
+<div class="row no-print"><button id="printResult">طباعة النتيجة</button><button class="secondary" id="restart">رحلة جديدة</button></div>
 </section>
-</main><footer>رحلة الحرف العربي · مدرسة أبي بن ثابت الابتدائية</footer>
+</main>
+<footer>رحلة الحرف العربي · مدرسة أبي بن ثابت الابتدائية</footer>
+
 <script>
 const $=id=>document.getElementById(id);
-const stations=[
-['كنز المفردات','مرادفات الكلمات وأضدادها'],['صياد الأخطاء','اكتشف الخطأ الإملائي وصححه'],
-['فرسان النحو','تحديات نحوية مناسبة للمرحلة الابتدائية'],['بلاغة وإبداع','أكمل التعبير والمثل'],['ثقافة لغوية','معلومات عن اللغة العربية'],['تحدي الخط العربي','انسخ بيتاً شعرياً وارفع صورة كتابتك']
+const quizzes=[
+{title:'كنز المفردات',desc:'اختر معنى الكلمة أو ضدها.',questions:[
+{q:'ما مرادف كلمة «سعيد»؟',a:['حزين','فرِح','غاضب','متعب'],c:1,e:'سعيد تعني فرِحاً ومسروراً.'},
+{q:'ما ضد كلمة «شجاع»؟',a:['قوي','كريم','جبان','سريع'],c:2,e:'ضد الشجاعة هو الجبن.'},
+{q:'ما مرادف كلمة «واسع»؟',a:['ضيق','فسيح','قصير','بعيد'],c:1,e:'واسع تعني فسيحاً.'},
+{q:'ما ضد كلمة «النظافة»؟',a:['الترتيب','الجمال','النشاط','القذارة'],c:3,e:'ضد النظافة هو القذارة.'},
+{q:'ما معنى كلمة «يُتقن»؟',a:['يُحسن','يُهمل','يترك','ينسى'],c:0,e:'يُتقن العمل أي يُحسنه ويؤديه بإتقان.'}]},
+{title:'صياد الأخطاء',desc:'اكتشف الكلمة المكتوبة كتابة صحيحة.',questions:[
+{q:'أي الكلمات كُتبت بشكل صحيح؟',a:['هاذا','هذا','هاذاك','هاذه'],c:1,e:'تكتب اسم الإشارة: هذا.'},
+{q:'اختر الكلمة الصحيحة:',a:['مدرسه','مدرست','مدرسة','مدرصة'],c:2,e:'تكتب مدرسة بتاء مربوطة في آخرها.'},
+{q:'أي جملة إملائياً صحيحة؟',a:['ذهبت إلى المدرسة.','ذهبت الى المدرسه.','ذهبت إلا المدرسة.','ذهبت إلی المدرسة.'],c:0,e:'الصواب: إلى بهمزة تحت الألف، والمدرسة بتاء مربوطة.'},
+{q:'اختر الكلمة الصحيحة:',a:['مسؤل','مسؤول','مسئولل','مسوؤل'],c:1,e:'الصواب كتابة كلمة مسؤول.'},
+{q:'أي الكلمات تبدأ بهمزة قطع؟',a:['استخرج','ابن','أحمد','اسم'],c:2,e:'أحمد تبدأ بهمزة قطع.'}]},
+{title:'فرسان النحو',desc:'تحديات نحوية في الجملة والاسم والفعل.',questions:[
+{q:'ما نوع كلمة «يكتب»؟',a:['اسم','فعل ماضٍ','فعل مضارع','حرف'],c:2,e:'يكتب فعل مضارع يدل على حدث يقع الآن أو المستقبل.'},
+{q:'ما الفاعل في جملة «قرأ الطالب الدرس»؟',a:['قرأ','الطالب','الدرس','الجملة'],c:1,e:'الطالب هو الذي قام بفعل القراءة.'},
+{q:'أي الكلمات اسم؟',a:['في','يلعب','كتاب','من'],c:2,e:'كتاب اسم يدل على شيء.'},
+{q:'ما علامة رفع المبتدأ المفرد غالباً؟',a:['الفتحة','الكسرة','السكون','الضمة'],c:3,e:'يرفع المبتدأ المفرد بالضمة.'},
+{q:'أكمل: «الطالبان ...»',a:['مجتهدان','مجتهدون','مجتهداً','مجتهدة'],c:0,e:'الطالبان مثنى، وخبره هنا مجتهدان بالألف.'}]},
+{title:'بلاغة وإبداع',desc:'أكمل التعبير الجميل والمثل والتشبيه.',questions:[
+{q:'أكمل المثل: «من جدّ ...»',a:['وجد','نام','لعب','تأخر'],c:0,e:'المثل: من جدّ وجد، ومن زرع حصد.'},
+{q:'أي تعبير يُعد تشبيهاً؟',a:['العلم نور','قرأ الطالب','الشمس مشرقة','عاد المسافر'],c:0,e:'شُبّه العلم بالنور في الهداية والإضاءة.'},
+{q:'أكمل: «الصديق وقت ...»',a:['اللعب','الضيق','الطعام','الفراغ'],c:1,e:'الصديق وقت الضيق.'},
+{q:'ما التعبير الأجمل لوصف المطر؟',a:['المطر ينزل','الغيث يروي الأرض','ماء من السماء','الجو فيه ماء'],c:1,e:'الغيث يروي الأرض تعبير جميل يصور أثر المطر.'},
+{q:'ما المقصود بعبارة «وجهه كالقمر»؟',a:['وجهه مستدير فقط','وجهه مضيء وجميل','وجهه بعيد','وجهه حزين'],c:1,e:'هذا تشبيه يدل على الجمال والإشراق.'}]},
+{title:'ثقافة لغوية',desc:'معلومات ممتعة عن اللغة العربية.',questions:[
+{q:'كم عدد حروف الهجاء العربية؟',a:['26','27','28','29'],c:2,e:'عدد حروف الهجاء العربية المشهورة 28 حرفاً.'},
+{q:'بماذا تُلقب اللغة العربية؟',a:['لغة الضاد','لغة السين','لغة النون','لغة القاف'],c:0,e:'تُلقب العربية بلغة الضاد لتميزها بصوت الضاد.'},
+{q:'في أي يوم يُحتفى باليوم العالمي للغة العربية؟',a:['1 يناير','18 ديسمبر','21 مارس','5 يونيو'],c:1,e:'يوافق اليوم العالمي للغة العربية 18 ديسمبر.'},
+{q:'ما جمع كلمة «قلم»؟',a:['قلمان','قلمات','أقلام','قالمون'],c:2,e:'جمع قلم هو أقلام.'},
+{q:'أي هذه الكلمات تحتوي على حرف الضاد؟',a:['صبر','ضوء','ظرف','ظهر'],c:1,e:'كلمة ضوء تبدأ بحرف الضاد.'}]}
 ];
-$('start').onclick=()=>{if(!$('student').value.trim()||!$('classroom').value.trim()){alert('يرجى كتابة اسم الطالب والفصل.');return}
-$('welcome').classList.add('hidden');$('journey').classList.remove('hidden');
-$('stations').innerHTML=stations.map((s,i)=>`<div class="station"><strong>${i+1}. ${s[0]}</strong><span class="muted">${s[1]}</span><p><button ${i===5?'':'class="secondary"'} data-station="${i}">${i===5?'ابدأ التحدي':'قريباً'}</button></p></div>`).join('');
-document.querySelector('[data-station="5"]').onclick=()=>{$('journey').classList.add('hidden');$('calligraphy').classList.remove('hidden')}}
-$('back').onclick=()=>{$('calligraphy').classList.add('hidden');$('journey').classList.remove('hidden')};
-$('work').onchange=()=>{const f=$('work').files[0];$('submit').disabled=!f;if(f){$('preview').src=URL.createObjectURL(f);$('preview').style.display='block'}};
-$('submit').onclick=()=>{$('status').textContent='هذه مشاركة تجريبية على هذا الجهاز فقط؛ لم تُرسل إلى المعلم. يلزم تفعيل الربط السحابي قبل الاستخدام مع الطلاب.'};
-</script></body></html>
+const stationNames=quizzes.map(q=>q.title).concat(['تحدي الخط العربي']);
+let studentName='',className='',currentQuiz=0,questionIndex=0,score=0,answersLocked=false;
+const scores=[null,null,null,null,null];
+function show(id){['welcome','journey','quiz','calligraphy','results'].forEach(x=>$(x).classList.add('hidden'));$(id).classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});}
+function renderStations(){
+$('studentGreeting').textContent='رحلتك يا '+studentName+' من فصل '+className+' بدأت. اختر إحدى المحطات:';
+$('stations').innerHTML=stationNames.map((name,i)=>{
+const desc=i<5?quizzes[i].desc:'انسخ البيت الشعري وارفع صورة كتابتك';
+const state=i<5&&scores[i]!==null?' · الدرجة '+scores[i]+'/5':'';
+const button=i===5?'افتح التحدي':(scores[i]===null?'ابدأ المسابقة':'أعد المسابقة');
+return '<div class="station"><div><strong>'+(i+1)+'. '+name+'</strong><span class="muted">'+desc+state+'</span></div><p><button class="'+(i===5?'':'secondary')+'" data-station="'+i+'">'+button+'</button></p></div>';
+}).join('');
+document.querySelectorAll('[data-station]').forEach(btn=>btn.addEventListener('click',()=>{
+const i=Number(btn.dataset.station);
+if(i===5){show('calligraphy');return;}
+startQuiz(i);
+}));
+}
+$('start').onclick=()=>{
+studentName=$('student').value.trim();className=$('classroom').value.trim();
+if(!studentName||!className){alert('يرجى كتابة اسم الطالب والفصل.');return;}
+renderStations();show('journey');
+};
+function startQuiz(index){
+currentQuiz=index;questionIndex=0;score=0;answersLocked=false;
+$('quizTitle').textContent=quizzes[index].title;
+$('quizDescription').textContent=quizzes[index].desc;
+$('quizComplete').classList.add('hidden');$('questionArea').classList.remove('hidden');
+show('quiz');renderQuestion();
+}
+function renderQuestion(){
+const q=quizzes[currentQuiz].questions[questionIndex];
+answersLocked=false;
+$('questionCount').textContent='السؤال '+(questionIndex+1)+' من '+quizzes[currentQuiz].questions.length;
+$('liveScore').textContent='درجتك: '+score;
+$('progressBar').style.width=(questionIndex/quizzes[currentQuiz].questions.length*100)+'%';
+$('questionText').textContent=q.q;
+$('feedback').innerHTML='';
+$('nextQuestion').classList.add('hidden');
+$('answers').innerHTML=q.a.map((answer,i)=>'<button class="answer" data-answer="'+i+'">'+answer+'</button>').join('');
+document.querySelectorAll('[data-answer]').forEach(btn=>btn.addEventListener('click',()=>chooseAnswer(Number(btn.dataset.answer))));
+}
+function chooseAnswer(choice){
+if(answersLocked)return;answersLocked=true;
+const q=quizzes[currentQuiz].questions[questionIndex];
+document.querySelectorAll('[data-answer]').forEach((btn,i)=>{
+btn.disabled=true;
+if(i===q.c)btn.classList.add('correct');
+else if(i===choice)btn.classList.add('wrong');
+});
+const correct=choice===q.c;if(correct)score++;
+$('feedback').innerHTML='<div class="feedback '+(correct?'good':'bad')+'">'+(correct?'إجابة صحيحة! أحسنت.':'ليست الإجابة الصحيحة.')+'<br>'+q.e+'</div>';
+$('liveScore').textContent='درجتك: '+score;
+$('nextQuestion').textContent=questionIndex===4?'إنهاء المحطة':'السؤال التالي';
+$('nextQuestion').classList.remove('hidden');
+}
+$('nextQuestion').onclick=()=>{
+if(questionIndex<4){questionIndex++;renderQuestion();}
+else finishQuiz();
+};
+function finishQuiz(){
+scores[currentQuiz]=score;
+$('questionArea').classList.add('hidden');$('quizComplete').classList.remove('hidden');
+$('progressBar').style.width='100%';
+$('stationScore').textContent=score+' من 5';
+$('stationMessage').textContent=score===5?'ممتاز! إجابات كاملة.':score>=3?'أحسنت! واصل التقدم والمراجعة.':'محاولة جيدة، أعد المحطة لتتحسن أكثر.';
+}
+$('quizBack').onclick=()=>{renderStations();show('journey');};
+$('toStations').onclick=()=>{renderStations();show('journey');};
+$('calligraphyBack').onclick=()=>show('journey');
+$('work').onchange=()=>{
+const f=$('work').files[0];$('submit').disabled=!f;
+if(f){$('preview').src=URL.createObjectURL(f);$('preview').style.display='block';}
+else{$('preview').style.display='none';}
+};
+$('submit').onclick=()=>{
+if(!$('work').files[0])return;
+$('status').textContent='تم اختيار الصورة لهذه المشاركة على هذا الجهاز. لم تُرسل الصورة إلى المعلم.';
+};
+function showResults(){
+const completed=scores.filter(x=>x!==null).length;
+const total=scores.reduce((a,b)=>a+(b===null?0:b),0);
+$('resultStudent').textContent='الطالب: '+studentName+' — الفصل: '+className;
+$('totalScore').textContent='مجموع النقاط: '+total+' من 25';
+$('resultDetails').innerHTML='<ul>'+quizzes.map((q,i)=>'<li>'+q.title+': '+(scores[i]===null?'لم تُنجز':scores[i]+' من 5')+'</li>').join('')+'</ul><p>المحطات المنجزة: '+completed+' من 5</p>';
+show('results');
+}
+const resultsButton=document.createElement('button');
+resultsButton.textContent='عرض حصيلة الرحلة';
+resultsButton.className='secondary';
+resultsButton.onclick=showResults;
+$('journey').appendChild(resultsButton);
+$('printResult').onclick=()=>window.print();
+$('restart').onclick=()=>{
+studentName='';className='';scores.fill(null);
+$('student').value='';$('classroom').value='';
+$('work').value='';$('preview').style.display='none';$('submit').disabled=true;$('status').textContent='';
+show('welcome');
+};
+</script>
+</body>
+</html>
